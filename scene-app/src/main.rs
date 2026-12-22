@@ -1,9 +1,9 @@
-mod game;
+mod common;
 mod scenes;
 
 use appcui::prelude::*;
-use game::GameData;
-use scenes::{play::Play, title::Title, Screens};
+use common::{GameData, Screens};
+use scenes::{Play, Title};
 
 fn app() -> SceneAppBuilder<GameData, Screens> {
     App::scene_app(GameData::default())

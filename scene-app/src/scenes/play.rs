@@ -1,5 +1,4 @@
-use super::Screens;
-use crate::game::GameData;
+use crate::common::{Ctx, GameData, Screens};
 use appcui::prelude::*;
 
 pub struct Play {
@@ -14,7 +13,7 @@ impl Play {
 }
 
 impl Scene<GameData, Screens> for Play {
-    fn on_key_pressed(&mut self, ctx: &mut Context<GameData, Screens>, key: Key, _: char) {
+    fn on_key_pressed(&mut self, ctx: &mut Ctx, key: Key, _: char) {
         let (dx, dy) = match key.value() {
             key!("Left") => (-1, 0),
             key!("Right") => (1, 0),
@@ -29,7 +28,7 @@ impl Scene<GameData, Screens> for Play {
         ctx.data_mut().steps += 1;
     }
 
-    fn on_paint(&self, ctx: &Context<GameData, Screens>, surface: &mut Surface) {
+    fn on_paint(&self, ctx: &Ctx, surface: &mut Surface) {
         let status = format!("Steps: {}  Arrows: move  Bksp: title", ctx.data().steps);
         surface.write_string(0, 0, &status, charattr!("gray"), false);
         surface.write_char(self.x, self.y, char!("@,yellow,black"));
