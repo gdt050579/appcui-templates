@@ -1,0 +1,8 @@
+[package]
+name = "{{project-name}}"
+version = "0.1.0"
+edition = "2021"
+description = "{{description}}"
+
+[dependencies]
+{% if rgb_colors %}appcui = { version = "0.5.16", features = ["TRUE_COLORS"] }{% else %}appcui = "0.5.16"{% endif %}

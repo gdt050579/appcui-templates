@@ -1,0 +1,3 @@
+# AppCUI allows one running application per process, so tests must not overlap.
+[env]
+RUST_TEST_THREADS = "1"
