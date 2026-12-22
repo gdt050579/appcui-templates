@@ -1,0 +1,30 @@
+name: Templates
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1" # weekly, to catch new AppCUI releases that break a template
+
+jobs:
+  generate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        template: [main-window, multi-window, scene-app]
+        rgb_colors: [true, false]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-generate
+      - run: >
+          cargo generate --path . ${{ matrix.template }} --name demo-app --silent
+          --destination ${{ runner.temp }}
+          -d description=Demo -d rgb_colors=${{ matrix.rgb_colors }} -d ci=true
+      - run: cargo test
+        working-directory: ${{ runner.temp }}/demo-app
+      - run: cargo clippy -- -D warnings
+        working-directory: ${{ runner.temp }}/demo-app

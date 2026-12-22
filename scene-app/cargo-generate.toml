@@ -1,0 +1,21 @@
+[template]
+# Copied as is: GitHub's ${{ }} would clash with the template syntax.
+exclude = [".github/workflows/ci.yml"]
+
+[placeholders.description]
+type = "string"
+prompt = "Short description"
+default = "A terminal application built with AppCUI"
+
+[placeholders.rgb_colors]
+type = "bool"
+prompt = "Enable 24-bit colors (TRUE_COLORS)?"
+default = true
+
+[placeholders.ci]
+type = "bool"
+prompt = "Add a GitHub Actions workflow (Windows, Linux, macOS)?"
+default = true
+
+[conditional.'ci == false']
+ignore = [".github"]
