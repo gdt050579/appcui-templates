@@ -13,6 +13,10 @@ impl Play {
 }
 
 impl Scene<GameData, Screens> for Play {
+    fn on_update(&mut self, _ctx: &mut Ctx, _ticks: u64) {
+        // Called once per frame, before `on_paint`. Use it for animations.
+    }
+
     fn on_key_pressed(&mut self, ctx: &mut Ctx, key: Key, _: char) {
         let (dx, dy) = match key.value() {
             key!("Left") => (-1, 0),
@@ -33,4 +37,5 @@ impl Scene<GameData, Screens> for Play {
         surface.write_string(0, 0, &status, charattr!("gray"), false);
         surface.write_char(self.x, self.y, char!("@,yellow,black"));
     }
+
 }
